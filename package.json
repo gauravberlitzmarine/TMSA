@@ -1,0 +1,9 @@
+{
+  "name": "tmsa-tools",
+  "version": "1.0.0",
+  "description": "TMSA Preparation Tools - static site, no build step needed to run. This file is only used if you later want to regenerate assets/tailwind.css after editing an app.js.",
+  "private": true,
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

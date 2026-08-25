@@ -1,0 +1,269 @@
+/* ============================================================
+   TMSA Readiness Dashboard — design tokens & custom styles
+   Palette: deep navy / slate with a teal working accent, in the
+   spirit of a ship's engine-room instrumentation panel.
+   ============================================================ */
+
+:root {
+  --bg: #0a1220;
+  --bg-elevated: #0f1b2d;
+  --bg-card: #131f35;
+  --bg-card-hover: #17253d;
+  --border: #223454;
+  --border-soft: #1a2942;
+  --text-primary: #e8edf7;
+  --text-secondary: #93a4c3;
+  --text-muted: #5d7093;
+
+  --accent: #2dd4bf;
+  --accent-dim: #1b8f82;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+
+  --amber: #f5a524;
+  --amber-soft: rgba(245, 165, 36, 0.14);
+  --rose: #f0506e;
+  --rose-soft: rgba(240, 80, 110, 0.14);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.14);
+  --blue: #5b8def;
+  --blue-soft: rgba(91, 141, 239, 0.14);
+
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+html.light {
+  --bg: #f4f6fa;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5fb;
+  --border: #dce3ee;
+  --border-soft: #e7ecf4;
+  --text-primary: #101c30;
+  --text-secondary: #47597d;
+  --text-muted: #8a97b3;
+
+  --accent: #0d9488;
+  --accent-dim: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.09);
+
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.1);
+  --rose: #c81e4a;
+  --rose-soft: rgba(200, 30, 74, 0.1);
+  --emerald: #0f9d63;
+  --emerald-soft: rgba(15, 157, 99, 0.1);
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.1);
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.font-mono { font-family: var(--font-mono); }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* Focus visibility for keyboard users */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Draft-mark stage ladder (signature component) ----------
+   Modelled on a ship's hull draft marks: filled "waterline" shows the
+   current stage, a small pennant flag marks the target stage. */
+.draft-ladder {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.draft-rung {
+  width: 9px;
+  height: 20px;
+  border-radius: 2px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  position: relative;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.draft-rung.filled {
+  background: var(--accent);
+  border-color: var(--accent-dim);
+}
+.draft-rung.gap {
+  border-color: var(--amber);
+  border-style: dashed;
+}
+.draft-rung.target::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 5px solid var(--blue);
+}
+.draft-ladder.sm .draft-rung { width: 6px; height: 14px; }
+
+/* Card */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+}
+
+/* Table */
+.data-table { border-collapse: separate; border-spacing: 0; width: 100%; }
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg-elevated);
+  z-index: 5;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 13px;
+  vertical-align: middle;
+}
+.data-table tbody tr:hover { background: var(--bg-card-hover); }
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+/* Inline editable controls should look like part of the table, not a form */
+.cell-input, .cell-select {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-size: 13px;
+  padding: 4px 6px;
+  width: 100%;
+  font-family: var(--font-body);
+}
+.cell-input:hover, .cell-select:hover { border-color: var(--border); }
+.cell-input:focus, .cell-select:focus {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+  outline: none;
+}
+.cell-select { cursor: pointer; }
+
+/* Gauge needle transition */
+.gauge-needle { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Sidebar nav item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-item:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+.nav-item.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Utility */
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tooltip-wrap { position: relative; }
+.tooltip-wrap .tooltip-bubble {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: 260px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: opacity 0.12s ease;
+}
+.tooltip-wrap:hover .tooltip-bubble { visibility: visible; opacity: 1; }
+
+/* Drawer slide-in */
+@keyframes drawer-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.drawer-panel { animation: drawer-in 0.18s ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fade-in 0.15s ease-out; }

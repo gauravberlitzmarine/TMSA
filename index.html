@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TMSA Preparation — All Elements</title>
+<meta name="description" content="Self-hosted TMSA element-wise KPI guidance and compliance tracker: core questions, best-practice guidance, editable references, stage declaration. Multiple named documents." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../assets/tailwind.css" />
+<link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body class="font-body">
+
+<div id="root">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a1220;color:#93a4c3;font-family:system-ui,sans-serif;font-size:14px;">
+    Loading TMSA Preparation — All Elements…
+  </div>
+</div>
+
+<!-- Vendored libraries (self-hosted — no external requests at runtime, so this
+     keeps working behind networks that block public CDNs). -->
+<script src="../assets/vendor/react.production.min.js"></script>
+<script src="../assets/vendor/react-dom.production.min.js"></script>
+<script src="../assets/vendor/xlsx.full.min.js"></script>
+<script src="../assets/vendor/babel.min.js"></script>
+
+<script src="data/seed-data.js"></script>
+
+<script>
+  fetch("src/app.js")
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status + " loading src/app.js"); return r.text(); })
+    .then((code) => {
+      const output = Babel.transform(code, { presets: [["react", { runtime: "classic" }]], filename: "app.js" }).code;
+      const script = document.createElement("script");
+      script.text = output;
+      document.body.appendChild(script);
+    })
+    .catch((err) => {
+      console.error(err);
+      document.getElementById("root").innerHTML =
+        '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a1220;color:#f0506e;font-family:system-ui,sans-serif;font-size:14px;padding:24px;text-align:center;">' +
+        "Could not load the application (" + (err && err.message ? err.message : err) + ").<br/>" +
+        "If you opened this file directly, serve it over a local web server instead — see the README." +
+        "</div>";
+    });
+</script>
+
+</body>
+</html>
